@@ -8,7 +8,7 @@ app.use(cors());
 app.use(express.json());
 
 app.get('/', (req, res) => {
-  res.send('After-school API is running');
+  res.send('hello tetsing 123 hello hello');
 });
 
 app.listen(port, () => {
