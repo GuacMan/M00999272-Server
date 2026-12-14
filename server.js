@@ -27,7 +27,7 @@ app.use('/images', (req, res) => {
 });
 
 app.get('/', (req, res) => {
-  res.send('After-school API is running');
+  res.send('afterschool server is running');
 });
 
 app.get('/lessons', async (req, res) => {
@@ -35,7 +35,7 @@ app.get('/lessons', async (req, res) => {
     const results = await db.collection('lessons').find({}).toArray();
     res.json(results);
   } catch (err) {
-    res.status(500).json({ error: 'Could not load lessons' });
+    res.status(500).json({ error: 'lessons could not load' });
   }
 });
 
@@ -44,7 +44,7 @@ app.post('/orders', async (req, res) => {
     const result = await db.collection('orders').insertOne(req.body);
     res.json(result);
   } catch (err) {
-    res.status(500).json({ error: 'Could not save order' });
+    res.status(500).json({ error: 'order could not be saved' });
   }
 });
 
@@ -54,7 +54,7 @@ app.put('/lessons/:id', async (req, res) => {
     const result = await db.collection('lessons').updateOne(query, { $set: req.body });
     res.json(result);
   } catch (err) {
-    res.status(500).json({ error: 'Could not update lesson' });
+    res.status(500).json({ error: 'lessons could not update' });
   }
 });
 
