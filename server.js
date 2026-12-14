@@ -8,9 +8,7 @@ const { MongoClient, ObjectId } = require('mongodb');
 const app = express();
 const port = process.env.PORT || 3000;
 
-const uri = process.env.MONGODB_PREFIX + process.env.MONGODB_USERNAME + ':' +
-            process.env.MONGODB_PASSWORD + process.env.MONGODB_URL;
-const client = new MongoClient(uri);
+const client = new MongoClient(process.env.DB_URL);
 const db = client.db('afterschool');
 
 app.use(cors());
