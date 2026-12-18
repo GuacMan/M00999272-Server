@@ -33,7 +33,7 @@ app.get('/lessons', async (req, res) => {
     const results = await db.collection('lessons').find({}).toArray();
     res.json(results);
   } catch (err) {
-    res.status(500).json({ error: 'lessons could not load' });
+    res.status(500).json({ error: 'lessons could not load try again later' });
   }
 });
 
