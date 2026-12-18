@@ -57,7 +57,7 @@ app.put('/lessons/:id', async (req, res) => {
 });
 
 app.use((req, res) => {
-  res.status(404).send('Page not found');
+  res.status(404).send('Page was not found');
 });
 
 async function start() {
