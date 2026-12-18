@@ -21,7 +21,7 @@ app.use((req, res, next) => {
 
 app.use('/images', express.static(path.join(__dirname, 'images')));
 app.use('/images', (req, res) => {
-  res.status(404).send('Image not found');
+  res.status(404).send('image not found');
 });
 
 app.get('/', (req, res) => {
